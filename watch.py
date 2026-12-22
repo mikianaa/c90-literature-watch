@@ -55,13 +55,17 @@ def candidate(source, title, link, published="", updated="", abstract="", author
         return None
     if not TOPIC.search(title + " " + clean(abstract)):
         return None
+    # A priority hint is based on metadata only; no result is certified or discarded.
+    combined = title + " " + clean(abstract)
+    direct = bool(re.search(r"covering", combined, re.I) and re.search(r"modul(?:us|i)|congruence", combined, re.I))
     return {"source":source, "title":title, "url":link, "published":str(published or ""),
+            "review_priority":"covering/modulus terms" if direct and not RESTRICTED.search(title) else "related or ambiguous",
             "updated":str(updated or ""), "authors":[clean(a) for a in authors if a],
             "scope_hint":"restricted/related — inspect assumptions" if RESTRICTED.search(title) else "unclassified — inspect theorem",
             **extra}
 
 def github():
-    for q in ['"covering systems" in:name,description,readme', '"minimum modulus" in:name,description,readme', '"covering congruences" in:name,description,readme']:
+    for q in ['"covering systems" in:name,description,readme', '"minimum modulus" in:name,description,readme', '"covering congruences" in:name,description,readme', '"least modulus" "covering" in:readme', '"distinct covering" in:name,description,readme']:
         d = read_json(url("https://api.github.com/search/repositories", q=q, sort="updated", order="desc", per_page=100))
         items = [candidate("github", r["full_name"], r["html_url"], r["created_at"], r["updated_at"], r.get("description"), [r["owner"]["login"]])
                  for r in d["items"] if r["full_name"].lower() not in ("teorth/optimizationproblems", "mikianaa/c90-literature-watch")]
@@ -162,7 +166,7 @@ def collect(sources):
     return {"generated_at":dt.datetime.now(dt.timezone.utc).isoformat(),
             "warning":"Search hits only; not verified bounds, historical priority, or a completeness claim.",
             "source_status":status,"related_open_prs":related,
-            "candidates":sorted(rows.values(),key=lambda x:(x["updated"] or x["published"], x["title"]),reverse=True)}
+            "candidates":sorted(rows.values(),key=lambda x:(x["review_priority"]=="covering/modulus terms" and x["tao_link_check"]!="possible listed/open-PR link", x["updated"] or x["published"], x["title"]),reverse=True)}
 
 def md(s):
     return clean(s).replace("\\","\\\\").replace("|","\\|").replace("[","\\[").replace("]","\\]").replace(chr(96)," ")
@@ -173,10 +177,10 @@ def report(result):
         lines.append("- "+md(s["source"])+": "+md(s["status"])+(" (truncated)" if s.get("capped") else "")+("; "+md(s["error"]) if s.get("error") else "")+(" — "+str(s["relevant"])+" candidate hits" if "relevant" in s else ""))
     lines+=["","## Related open PRs"]
     lines+=["- ["+md(p["title"])+"]("+p["url"]+")" for p in result["related_open_prs"]] or ["- None matched by text (not proof of absence)."]
-    lines+=["","## Candidates (including possible existing records)","","| Source | Date (metadata) | Title | Scope hint | Link check |","|---|---|---|---|---|"]
+    lines+=["","## Candidates (including possible existing records)","","| Source | Date (metadata) | Title | Metadata priority | Scope hint | Link check |","|---|---|---|---|---|---|"]
     for row in result["candidates"]:
         safe_url=row["url"].replace(" ","%20").replace(")","%29").replace("|","%7C")
-        lines.append("| "+md(row["source"])+" | "+md(row["published"] or "unknown")+" | ["+md(row["title"])+"]("+safe_url+") | "+md(row["scope_hint"])+" | "+md(row["tao_link_check"])+" |")
+        lines.append("| "+md(row["source"])+" | "+md(row["published"] or "unknown")+" | ["+md(row["title"])+"]("+safe_url+") | "+md(row["review_priority"])+" | "+md(row["scope_hint"])+" | "+md(row["tao_link_check"])+" |")
     lines+=["","Manually check [Palomar](https://palomar-registry.org/) and [viXra](https://vixra.org/), publisher sites and citations for missed or updated results. See README for review protocol.",""]
     return "\n".join(lines)
 
