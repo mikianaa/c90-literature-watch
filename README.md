@@ -41,11 +41,4 @@ For a full review, also use [Palomar](https://palomar-registry.org/), [viXra](ht
 6. Record only substantive additions (new records or meaningful historical records), citing the original paper, theorem, DOI or pinned commit. Follow [upstream contribution guidelines](https://github.com/teorth/optimizationproblems/blob/main/CONTRIBUTING.md). For proposed edits, preserve the existing best bounds and asterisks unless supported by new evidence.
 7. Have a human review the sources and proposed changes; disclose AI assistance. Never auto-open a pull request, post comments, or merge from the discovery workflow.
 
-## Known examples for checking discovery
-
-- MacKenzie: claimed upper bound 14500, [Lean source and paper](https://github.com/gr-mk/min-modulus-lean/tree/c4e4f0dd777335e584d916e5e88f9ea08fffac50).
-- Uyar: claimed upper bound 13224, [Zenodo first version](https://doi.org/10.5281/zenodo.24852171), [Lean version](https://doi.org/10.5281/zenodo.24908412).
-
-These are example search targets, not assertions of independent correctness. Check the latest upstream record rather than hard-coding a best bound.
-
 The initial search tooling and documentation were AI-assisted. No mathematical discovery or independent proof verification is claimed by this repository.
