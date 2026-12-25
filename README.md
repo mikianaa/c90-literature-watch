@@ -42,3 +42,7 @@ For a full review, also use [Palomar](https://palomar-registry.org/), [viXra](ht
 7. Have a human review the sources and proposed changes; disclose AI assistance. Never auto-open a pull request, post comments, or merge from the discovery workflow.
 
 The initial search tooling and documentation were AI-assisted. No mathematical discovery or independent proof verification is claimed by this repository.
+
+## Autonomous Research Loop
+
+See [the research plan and initial component baseline](RESEARCH_LOOP.md). The existing discovery workflow now also produces a metadata ledger and an exact-arithmetic component benchmark; it does not claim new bounds.

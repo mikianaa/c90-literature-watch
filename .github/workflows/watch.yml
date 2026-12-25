@@ -6,10 +6,15 @@ on:
   push:
     paths:
       - 'watch.py'
-      - 'test_watch.py'
+      - 'test_*.py'
+      - 'literature/**'
+      - 'benchmarks/**'
+      - 'experiments/**'
+      - 'digest/**'
       - '.github/workflows/watch.yml'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: literature-discovery
   cancel-in-progress: false
@@ -23,15 +28,53 @@ jobs:
           persist-credentials: false
       - name: Run tests
         run: python3 -m unittest -v
+      - name: Run exact component benchmark
+        run: |
+          mkdir -p reports/benchmark
+          python3 -m benchmarks.distortion --config experiments/single-stage-distortion-v1.json --out reports/benchmark/single-stage.json
+      # Keep scheduled discovery on the default branch. Development pushes run
+      # tests and the local benchmark only, avoiding repeat external searches.
       - name: Discover public metadata
+        if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 watch.py --out reports
+      - name: Restore previous research ledger
+        if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash literature/restore.sh
+      - name: Update metadata ledger
+        if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
+        run: |
+          if test -f reports/previous/ledger.json; then
+            python3 -m literature.ledger --snapshot reports/candidates.json --previous reports/previous/ledger.json --out reports/research
+          else
+            python3 -m literature.ledger --snapshot reports/candidates.json --out reports/research
+          fi
       - name: Upload candidate report
-        if: always()
+        if: always() && (github.event_name != 'push' || github.ref_name == github.event.repository.default_branch)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: c90-candidates
-          path: reports/
+          path: |
+            reports/candidates.json
+            reports/candidates.md
           if-no-files-found: warn
           retention-days: 30
+      - name: Upload research ledger
+        if: success() && (github.event_name != 'push' || github.ref_name == github.event.repository.default_branch)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c90-research-ledger
+          path: reports/research/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload component benchmark
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c90-component-benchmark
+          path: reports/benchmark/
+          if-no-files-found: warn
+          retention-days: 90
