@@ -1,0 +1,173 @@
+{
+  "c90_upper_bound": null,
+  "code_commit": "1d2eca542a421bb7a8e2061553a7f9c86227131f",
+  "config": {
+    "covered_counts": [
+      1,
+      2,
+      1
+    ],
+    "deltas": [
+      "1/20",
+      "1/10",
+      "3/20",
+      "1/5",
+      "1/4",
+      "3/10",
+      "7/20",
+      "2/5",
+      "9/20",
+      "1/2"
+    ],
+    "illustrative_future_penalty": "1/10",
+    "q": 5
+  },
+  "config_sha256": "095141b7134132dd9f6dd286068aca4c700142316d4a6c7e415dec78b51a382d",
+  "experiment_id": "single-stage-distortion-v1",
+  "implementation_sha256": "1540ef60d8ab00df0e9e7cb5f9434d712aea9ea92c09e655fce912265e51b09d",
+  "resources": {
+    "cpu_seconds": 0.0006608520000000034,
+    "peak_rss_bytes_process": 17956864,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "wall_seconds": 0.0006630859999745553
+  },
+  "result": {
+    "grid_optimum_exact": {
+      "delta": "2/5",
+      "density_multiplier_cap": "5/3",
+      "first_moment_bound": "4/15",
+      "hinge_expectation": "0",
+      "moment_slack": "1/12",
+      "second_moment_bound": "1/12",
+      "toy_objective_exact": "1/6",
+      "toy_objective_moment": "1/4"
+    },
+    "grid_optimum_moment": {
+      "delta": "3/10",
+      "density_multiplier_cap": "10/7",
+      "first_moment_bound": "4/15",
+      "hinge_expectation": "1/21",
+      "moment_slack": "1/21",
+      "second_moment_bound": "2/21",
+      "toy_objective_exact": "4/21",
+      "toy_objective_moment": "5/21"
+    },
+    "mean": "4/15",
+    "rows": [
+      {
+        "delta": "1/20",
+        "density_multiplier_cap": "20/19",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "13/57",
+        "moment_slack": "11/57",
+        "second_moment_bound": "8/19",
+        "toy_objective_exact": "1/3",
+        "toy_objective_moment": "106/285"
+      },
+      {
+        "delta": "1/10",
+        "density_multiplier_cap": "10/9",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "5/27",
+        "moment_slack": "1/27",
+        "second_moment_bound": "2/9",
+        "toy_objective_exact": "8/27",
+        "toy_objective_moment": "1/3"
+      },
+      {
+        "delta": "3/20",
+        "density_multiplier_cap": "20/17",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "7/51",
+        "moment_slack": "1/51",
+        "second_moment_bound": "8/51",
+        "toy_objective_exact": "13/51",
+        "toy_objective_moment": "14/51"
+      },
+      {
+        "delta": "1/5",
+        "density_multiplier_cap": "5/4",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "1/12",
+        "moment_slack": "1/24",
+        "second_moment_bound": "1/8",
+        "toy_objective_exact": "5/24",
+        "toy_objective_moment": "1/4"
+      },
+      {
+        "delta": "1/4",
+        "density_multiplier_cap": "4/3",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "1/15",
+        "moment_slack": "1/25",
+        "second_moment_bound": "8/75",
+        "toy_objective_exact": "1/5",
+        "toy_objective_moment": "6/25"
+      },
+      {
+        "delta": "3/10",
+        "density_multiplier_cap": "10/7",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "1/21",
+        "moment_slack": "1/21",
+        "second_moment_bound": "2/21",
+        "toy_objective_exact": "4/21",
+        "toy_objective_moment": "5/21"
+      },
+      {
+        "delta": "7/20",
+        "density_multiplier_cap": "20/13",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "1/39",
+        "moment_slack": "17/273",
+        "second_moment_bound": "8/91",
+        "toy_objective_exact": "7/39",
+        "toy_objective_moment": "22/91"
+      },
+      {
+        "delta": "2/5",
+        "density_multiplier_cap": "5/3",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "0",
+        "moment_slack": "1/12",
+        "second_moment_bound": "1/12",
+        "toy_objective_exact": "1/6",
+        "toy_objective_moment": "1/4"
+      },
+      {
+        "delta": "9/20",
+        "density_multiplier_cap": "20/11",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "0",
+        "moment_slack": "8/99",
+        "second_moment_bound": "8/99",
+        "toy_objective_exact": "2/11",
+        "toy_objective_moment": "26/99"
+      },
+      {
+        "delta": "1/2",
+        "density_multiplier_cap": "2",
+        "first_moment_bound": "4/15",
+        "hinge_expectation": "0",
+        "moment_slack": "2/25",
+        "second_moment_bound": "2/25",
+        "toy_objective_exact": "1/5",
+        "toy_objective_moment": "7/25"
+      }
+    ],
+    "second_moment": "2/25"
+  },
+  "schema_version": 1,
+  "scope": "component_only",
+  "started_at": "2026-12-25T03:48:03.656062+00:00",
+  "status": "completed",
+  "verification": {
+    "exact_rational_evaluation": true,
+    "independent_replay": false,
+    "lean": false,
+    "peer_review": false
+  },
+  "warning": "Toy single-stage comparison only; no global covering theorem or new C90 bound.",
+  "working_tree_dirty": false
+}
